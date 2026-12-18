@@ -85,3 +85,30 @@ h1{font-size:clamp(2.8rem,6.4vw,5.4rem);font-weight:800;line-height:1}
   .hero__copy{margin-block:0 auto;padding-top:40px}
 }
 @media (max-width:760px){.nav__links{display:none}}
+
+/* Subpages */
+.site-head{background:linear-gradient(180deg,#0A2230,#0F3246);color:#fff;padding-block:24px 72px}
+.page-hero{padding-top:64px;max-width:720px}
+.page-hero h1{font-size:clamp(2.2rem,5vw,3.8rem)}
+.page-hero .lead{color:#C9DDE6;margin-top:20px}
+.site-head :focus-visible,.footer :focus-visible{outline-color:var(--ice)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:32px}
+.cat{background:#fff;border:1px solid var(--rime);border-radius:16px;padding:24px;border-top:4px solid var(--dot)}
+.cat p{color:var(--muted);font-size:.98rem}
+.group+.group{margin-top:72px}
+.group h2{margin-bottom:0}
+.diagram{overflow-x:auto;margin:48px 0 0;background:#fff;border:1px solid var(--rime);border-radius:24px;padding:24px}
+.diagram svg{display:block;min-width:680px;width:100%;height:auto;color:var(--ink);font:500 15px var(--body)}
+.diagram figcaption{color:var(--muted);font-size:.95rem;margin-top:12px}
+.compare{width:100%;border-collapse:collapse;margin-top:40px;background:#fff;border-radius:16px;overflow:hidden}
+.compare th,.compare td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--rime)}
+.compare thead th{background:var(--ink);color:#fff;font-weight:600}
+.compare td:last-child{font-weight:600;color:var(--fjord)}
+.faq{margin-top:32px;max-width:760px}
+.faq details{border-top:1px solid var(--rime);padding:18px 0}
+.faq details:last-child{border-bottom:1px solid var(--rime)}
+.faq summary{font:600 1.15rem var(--display);cursor:pointer}
+.faq p{color:var(--muted);margin-top:10px}
+.cta{text-align:left}
+.cta .btn{margin-top:24px}
+.footer__inner a{text-decoration:none}
