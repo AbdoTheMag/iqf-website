@@ -1,10 +1,11 @@
 const CONTACT_EMAIL = "nasseralsharif73@gmail.com";
 
-document.getElementById("year").textContent = new Date().getFullYear();
+const yr = document.getElementById("year");
+if (yr) yr.textContent = new Date().getFullYear();
 
 
 const form = document.getElementById("contact-form");
-form.addEventListener("submit", (e) => {
+if (form) form.addEventListener("submit", (e) => {
   e.preventDefault();
   const d = new FormData(form);
   const subject = encodeURIComponent("Enquiry from " + d.get("name"));
@@ -16,6 +17,7 @@ form.addEventListener("submit", (e) => {
 
 (() => {
   const canvas = document.getElementById("flow");
+  if (!canvas) return;
   const hero = canvas.parentElement;
   const ctx = canvas.getContext("2d");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
