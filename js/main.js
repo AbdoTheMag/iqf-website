@@ -1,10 +1,8 @@
-// ---- Settings: replace with your real email ----
-const CONTACT_EMAIL = "hello@example.com";
+const CONTACT_EMAIL = "nasseralsharif@gmail.com";
 
 const yr = document.getElementById("year");
 if (yr) yr.textContent = new Date().getFullYear();
 
-// ---- Contact form: opens the visitor's email app (no backend needed on GitHub Pages) ----
 const form = document.getElementById("contact-form");
 if (form) form.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -15,7 +13,6 @@ if (form) form.addEventListener("submit", (e) => {
   location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + subject + "&body=" + body;
 });
 
-// ---- Hero: pieces floating on rising cold air, each kept apart from the others ----
 (() => {
   const canvas = document.getElementById("flow");
   if (!canvas) return;
