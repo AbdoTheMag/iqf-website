@@ -1,9 +1,10 @@
-const CONTACT_EMAIL = "nasseralsharif73@gmail.com";
+// ---- Settings: replace with your real email ----
+const CONTACT_EMAIL = "hello@example.com";
 
 const yr = document.getElementById("year");
 if (yr) yr.textContent = new Date().getFullYear();
 
-
+// ---- Contact form: opens the visitor's email app (no backend needed on GitHub Pages) ----
 const form = document.getElementById("contact-form");
 if (form) form.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -14,7 +15,7 @@ if (form) form.addEventListener("submit", (e) => {
   location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + subject + "&body=" + body;
 });
 
-
+// ---- Hero: pieces floating on rising cold air, each kept apart from the others ----
 (() => {
   const canvas = document.getElementById("flow");
   if (!canvas) return;
@@ -113,4 +114,43 @@ if (form) form.addEventListener("submit", (e) => {
       else if (!e.isIntersecting) { running = false; cancelAnimationFrame(raf); }
     }).observe(hero);
   }
+})();
+
+// ---- Prefill the quote form from the products page
+(() => {
+  const msg = document.querySelector("#contact-form textarea");
+  const p = new URLSearchParams(location.search).get("p");
+  if (msg && p && !msg.value) msg.value = "Products: " + p + "\nQuantity: \nDelivery destination: ";
+})();
+
+// ---- Products page: filter and build an enquiry
+(() => {
+  const grid = document.getElementById("cats");
+  if (!grid) return;
+  const sel = new Set(), bar = document.getElementById("bar"), cnt = document.getElementById("count"), link = document.getElementById("qlink");
+  const fb = [...document.querySelectorAll(".filter button")];
+  fb.forEach((b) => b.addEventListener("click", () => {
+    fb.forEach((x) => x.setAttribute("aria-pressed", x === b));
+    grid.querySelectorAll(".cat").forEach((c) => (c.hidden = b.dataset.f !== "all" && c.dataset.g !== b.dataset.f));
+  }));
+  grid.addEventListener("click", (e) => {
+    const b = e.target.closest(".add"); if (!b) return;
+    const n = b.closest(".cat").dataset.n, on = !sel.has(n);
+    on ? sel.add(n) : sel.delete(n);
+    b.setAttribute("aria-pressed", on); b.textContent = on ? "Added" : "Add to enquiry";
+    bar.hidden = !sel.size;
+    cnt.textContent = sel.size + (sel.size === 1 ? " product selected" : " products selected");
+    link.href = "index.html?p=" + encodeURIComponent([...sel].join(", ")) + "#contact";
+  });
+})();
+
+// ---- Why IQF page: block vs IQF demo
+(() => {
+  const d = document.getElementById("demo"); if (!d) return;
+  const cap = document.getElementById("demo-cap"), bs = [...document.querySelectorAll(".demo .seg button")];
+  const T = { block: "Block frozen: pieces fuse together, so you have to thaw the lot.", iqf: "IQF: every piece stays separate, so you take exactly what you need." };
+  bs.forEach((b) => b.addEventListener("click", () => {
+    d.dataset.mode = b.dataset.m; cap.textContent = T[b.dataset.m];
+    bs.forEach((x) => x.setAttribute("aria-pressed", x === b));
+  }));
 })();
